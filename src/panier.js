@@ -20,14 +20,25 @@ function sousTotal(lignes) {
   return lignes.reduce((somme, ligne) => somme + ligne.price * ligne.quantity, 0);
 }
 
-// Applique les codes promo saisis par le client.
+// // Applique les codes promo saisis par le client.
+// function appliquerPromos(montant, codes = []) {
+//   const uniques = [...new Set(codes)];
+//   return uniques.reduce((m, code) => {
+//     if (!(code in PROMOS)) {
+//       throw new Error(`Code promo inconnu : ${code}`);
+//     }
+//     return m * (1 - PROMOS[code]);
+//   }, montant);
+// }
+// Applique chaque code promo une seule fois au montant.
 function appliquerPromos(montant, codes = []) {
-  const uniques = [...new Set(codes)];
-  return uniques.reduce((m, code) => {
-    if (!(code in PROMOS)) {
+  const codesUniques = [...new Set(codes)];
+  return codesUniques.reduce((total, code) => {
+    const taux = PROMOS[code];
+    if (taux === undefined) {
       throw new Error(`Code promo inconnu : ${code}`);
     }
-    return m * (1 - PROMOS[code]);
+    return total * (1 - taux);
   }, montant);
 }
 
