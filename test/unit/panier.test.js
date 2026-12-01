@@ -43,4 +43,11 @@ describe("Panier – calculerTotal", () => {
     const total = calculerTotal(quatreTajines, { ville: "Rabat" });
     expect(total).to.equal(1000);
   });
+  it("TC07 : n'applique RAMADAN20 qu'une seule fois même saisi deux fois", () => {
+  const total = calculerTotal(deuxTajines, {
+    ville: "Rabat",
+    codes: ["RAMADAN20", "RAMADAN20"],
+  });
+  expect(total).to.equal(435);
+});
 });
